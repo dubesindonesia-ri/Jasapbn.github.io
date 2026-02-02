@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="description" content="Jasapbn - Layanan backlink PBN berkualitas dan terjangkau. Gratis konsultasi SEO untuk strategi terbaik website Anda.">
+  <title>Jasapbn - Layanan Backlink PBN Berkualitas &amp; Terjangkau</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <style>
+        :root {
+            --primary: #0A0E27;
+            --accent: #00E5A0;
+            --accent-dark: #00B87D;
+            --text: #E8EBF7;
+            --text-muted: #A0A8C0;
+            --surface: #14192E;
+            --surface-light: #1C2336;
+            --gradient-1: linear-gradient(135deg, #00E5A0 0%, #00B3FF 100%);
+            --gradient-2: linear-gradient(135deg, rgba(0, 229, 160, 0.1) 0%, rgba(0, 179, 255, 0.1) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        html {
+            overflow-x: hidden;
+        }
+
+        /* Background Effects */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 229, 160, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 160, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-gradient-orb {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .orb-1 {
+            background: var(--accent);
+            top: -200px;
+            right: -200px;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .orb-2 {
+            background: #00B3FF;
+            bottom: -200px;
+            left: -200px;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-50px, 50px) scale(1.1); }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            padding: 24px 0;
+            position: sticky;
+            top: 0;
+            background: rgba(10, 14, 39, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 229, 160, 0.1);
+            z-index: 100;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .cta-header {
+            padding: 12px 28px;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 8px;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'DM Sans', sans-serif;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-header:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 229, 160, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--gradient-2);
+            border: 1px solid rgba(0, 229, 160, 0.2);
+            border-radius: 50px;
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 32px;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 72px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -2px;
+            animation: fadeInUp 0.8s ease-out 0.3s backwards;
+        }
+
+        .hero h1 .gradient-text {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 48px;
+            line-height: 1.7;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            align-items: center;
+            animation: fadeInUp 0.8s ease-out 0.5s backwards;
+        }
+
+        .btn-primary {
+            padding: 18px 40px;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 12px;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'DM Sans', sans-serif;
+            text-decoration: none;
+            display: inline-block;
+            min-height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 32px rgba(0, 229, 160, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            padding: 18px 40px;
+            background: transparent;
+            border: 2px solid var(--accent);
+            border-radius: 12px;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'DM Sans', sans-serif;
+            text-decoration: none;
+            display: inline-block;
+            min-height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 229, 160, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary:active {
+            transform: translateY(-1px);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .service-card {
+            background: var(--surface);
+            border: 1px solid rgba(0, 229, 160, 0.1);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0, 229, 160, 0.15);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--gradient-2);
+            border: 1px solid rgba(0, 229, 160, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .service-card h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: var(--surface);
+            border-top: 1px solid rgba(0, 229, 160, 0.1);
+            border-bottom: 1px solid rgba(0, 229, 160, 0.1);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 24px;
+        }
+
+        .feature-number {
+            font-family: 'Syne', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+        }
+
+        .feature-item h4 {
+            font-family: 'Syne', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .feature-item p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .cta-box {
+            background: var(--gradient-1);
+            border-radius: 24px;
+            padding: 80px 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 15s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-box h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-box p {
+            font-size: 20px;
+            color: var(--primary);
+            opacity: 0.9;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-cta-dark {
+            padding: 18px 48px;
+            background: var(--primary);
+            border: none;
+            border-radius: 12px;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'DM Sans', sans-serif;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+            min-height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-cta-dark:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 32px rgba(10, 14, 39, 0.3);
+        }
+
+        .btn-cta-dark:active {
+            transform: translateY(-1px);
+        }
+
+        /* Footer */
+        footer {
+            padding: 48px 0;
+            border-top: 1px solid rgba(0, 229, 160, 0.1);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 24px;
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 32px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 24px;
+            }
+
+            .cta-header {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+
+            .hero {
+                padding: 80px 0 60px;
+            }
+
+            .hero-badge {
+                font-size: 13px;
+                padding: 6px 16px;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+                letter-spacing: -1px;
+            }
+
+            .hero p {
+                font-size: 18px;
+                margin: 0 auto 40px;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+
+            .services {
+                padding: 60px 0;
+            }
+
+            .section-header {
+                margin-bottom: 48px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .section-subtitle {
+                font-size: 16px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .service-card {
+                padding: 28px;
+            }
+
+            .features {
+                padding: 60px 0;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .cta-section {
+                padding: 60px 0;
+            }
+
+            .cta-box {
+                padding: 60px 28px;
+                border-radius: 20px;
+            }
+
+            .cta-box h2 {
+                font-size: 32px;
+                margin-bottom: 12px;
+            }
+
+            .cta-box p {
+                font-size: 18px;
+                margin-bottom: 28px;
+            }
+
+            .btn-cta-dark {
+                padding: 16px 40px;
+                width: 100%;
+            }
+
+            footer {
+                padding: 40px 0;
+            }
+
+            .footer-logo {
+                font-size: 28px;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .cta-header {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+
+            .hero {
+                padding: 60px 0 40px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .btn-primary, .btn-secondary {
+                padding: 16px 32px;
+                font-size: 15px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .section-subtitle {
+                font-size: 15px;
+            }
+
+            .service-card {
+                padding: 24px;
+            }
+
+            .service-icon {
+                width: 48px;
+                height: 48px;
+                font-size: 24px;
+            }
+
+            .service-card h3 {
+                font-size: 18px;
+            }
+
+            .service-card p {
+                font-size: 14px;
+            }
+
+            .feature-number {
+                font-size: 40px;
+            }
+
+            .feature-item h4 {
+                font-size: 18px;
+            }
+
+            .feature-item p {
+                font-size: 14px;
+            }
+
+            .cta-box {
+                padding: 48px 20px;
+            }
+
+            .cta-box h2 {
+                font-size: 28px;
+            }
+
+            .cta-box p {
+                font-size: 16px;
+            }
+
+            .btn-cta-dark {
+                padding: 14px 32px;
+                font-size: 15px;
+            }
+
+            .footer-logo {
+                font-size: 24px;
+            }
+
+            .footer-text {
+                font-size: 14px;
+            }
+
+            .footer-links a {
+                font-size: 14px;
+            }
+
+            .copyright {
+                font-size: 13px;
+            }
+
+            .orb-1, .orb-2 {
+                width: 400px;
+                height: 400px;
+            }
+        }
+
+        /* Landscape Mobile */
+        @media (max-width: 896px) and (max-height: 414px) and (orientation: landscape) {
+            .hero {
+                padding: 40px 0 30px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 15px;
+                margin-bottom: 24px;
+            }
+
+            .hero-cta {
+                flex-direction: row;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: auto;
+                padding: 12px 24px;
+                font-size: 14px;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+ </head>
+ <body>
+  <div class="bg-grid"></div>
+  <div class="bg-gradient-orb orb-1"></div>
+  <div class="bg-gradient-orb orb-2"></div>
+  <header>
+   <div class="container">
+    <div class="header-content">
+     <div class="logo">Jasapbn</div>
+     <a href="#konsultasi" class="cta-header">Konsultasi Gratis</a>
+    </div>
+   </div>
+  </header>
+  <section class="hero">
+   <div class="container">
+    <div class="hero-badge">🔗 Premium Backlink PBN Service</div>
+    <h1>Backlink PBN
+     <br>
+     <span class="gradient-text">Berkualitas &amp; Terjangkau</span></h1>
+    <p>Tingkatkan peringkat website Anda dengan backlink PBN berkualitas tinggi yang sesuai dengan niche. Dapatkan konsultasi gratis sampai menemukan strategi terbaik untuk kesuksesan SEO Anda.</p>
+    <div class="hero-cta">
+     <a href="#layanan" class="btn-primary">Lihat Layanan Kami</a> <a href="#konsultasi" class="btn-secondary">Konsultasi Gratis</a>
+    </div>
+   </div>
+  </section>
+  <section class="services" id="layanan">
+   <div class="container">
+    <div class="section-header">
+     <h2 class="section-title">Layanan Backlink PBN Kami</h2>
+     <p class="section-subtitle">Pilihan lengkap layanan backlink profesional untuk meningkatkan otoritas dan ranking website Anda</p>
+    </div>
+    <div class="services-grid">
+     <div class="service-card fade-in">
+      <div class="service-icon">📝</div>
+      <h3>Blogpost / Blogroll / Sticky Post</h3>
+      <p>Konten permanen yang terintegrasi sempurna dengan struktur website untuk hasil maksimal</p>
+     </div>
+     <div class="service-card fade-in">
+      <div class="service-icon">🌐</div>
+      <h3>Backlink PBN (Other TLD)</h3>
+      <p>Jaringan backlink dari berbagai TLD internasional untuk diversifikasi profil link</p>
+     </div>
+     <div class="service-card fade-in">
+      <div class="service-icon">🇮🇩</div>
+      <h3>Backlink PBN (ID)</h3>
+      <p>Backlink dari domain .ID berkualitas untuk target audience Indonesia</p>
+     </div>
+     <div class="service-card fade-in">
+      <div class="service-icon">⭐</div>
+      <h3>Backlink PBN DR90+ DA90+</h3>
+      <p>Link premium dari domain dengan metrik tertinggi untuk boost authority maksimal</p>
+     </div>
+     <div class="service-card fade-in">
+      <div class="service-icon">🎰</div>
+      <h3>Backlink PBN Casino</h3>
+      <p>Spesialisasi backlink untuk niche casino dan gaming dengan hasil terbukti</p>
+     </div>
+     <div class="service-card fade-in">
+      <div class="service-icon">🇬🇧</div>
+      <h3>Backlink PBN CO.UK</h3>
+      <p>Domain CO.UK premium untuk target market Inggris dan Eropa</p>
+     </div>
+     <div class="service-card fade-in">
+      <div class="service-icon">🎓</div>
+      <h3>Backlink PBN EDU.PL</h3>
+      <p>Backlink dari domain edukasi Poland untuk meningkatkan trust dan authority</p>
+     </div>
+     <div class="service-card fade-in">
+      <div class="service-icon">📱</div>
+      <h3>Backlink Google Discover</h3>
+      <p>Optimasi khusus untuk mendapatkan traffic dari Google Discover</p>
+     </div>
+     <div class="service-card fade-in">
+      <div class="service-icon">✍️</div>
+      <h3>Backlink Guestpost</h3>
+      <p>Artikel guest post berkualitas di website authority untuk kredibilitas maksimal</p>
+     </div>
+     <div class="service-card fade-in">
+      <div class="service-icon">👤</div>
+      <h3>Backlink Profile</h3>
+      <p>Profile backlink dari platform terpercaya untuk diversifikasi link profile</p>
+     </div>
+     <div class="service-card fade-in">
+      <div class="service-icon">🔗</div>
+      <h3>Backlink Web 2.0</h3>
+      <p>Backlink dari platform Web 2.0 populer dengan traffic tinggi</p>
+     </div>
+     <div class="service-card fade-in">
+      <div class="service-icon">🏛️</div>
+      <h3>Backlink EDU / GOV</h3>
+      <p>Link premium dari domain pendidikan dan pemerintah untuk authority tertinggi</p>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="features">
+   <div class="container">
+    <div class="section-header">
+     <h2 class="section-title">Mengapa Memilih Jasapbn?</h2>
+     <p class="section-subtitle">Komitmen kami untuk memberikan layanan terbaik dengan hasil yang terukur</p>
+    </div>
+    <div class="features-grid">
+     <div class="feature-item fade-in">
+      <div class="feature-number">💰</div>
+      <h4>Harga Terjangkau</h4>
+      <p>Paket backlink dengan harga kompetitif tanpa mengorbankan kualitas</p>
+     </div>
+     <div class="feature-item fade-in">
+      <div class="feature-number">✨</div>
+      <h4>Kualitas Premium</h4>
+      <p>Backlink dari domain berkualitas tinggi yang sesuai dengan niche Anda</p>
+     </div>
+     <div class="feature-item fade-in">
+      <div class="feature-number">🎯</div>
+      <h4>Niche Relevant</h4>
+      <p>Setiap backlink disesuaikan dengan topik dan industri website Anda</p>
+     </div>
+     <div class="feature-item fade-in">
+      <div class="feature-number">💬</div>
+      <h4>Konsultasi Gratis</h4>
+      <p>Diskusi mendalam untuk menemukan strategi SEO terbaik untuk bisnis Anda</p>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="cta-section" id="konsultasi">
+   <div class="container">
+    <div class="cta-box">
+     <h2>Siap Meningkatkan Ranking Website Anda?</h2>
+     <p>Dapatkan konsultasi gratis dan temukan strategi backlink terbaik untuk website Anda hari ini</p>
+     <a href="https://wa.me/6281908666678" class="btn-cta-dark" target="_blank"> Hubungi Kami Sekarang </a>
+    </div>
+   </div>
+  </section>
+  <footer>
+   <div class="container">
+    <div class="footer-logo">Jasapbn</div>
+    <p class="footer-text">Layanan Backlink PBN Profesional untuk Kesuksesan SEO Anda</p>
+    <div class="footer-links">
+     <a href="#layanan">Layanan</a> <a href="#konsultasi">Konsultasi</a> <a href="#">Testimoni</a> <a href="#">Kontak</a>
+    </div>
+    <p class="copyright">© 2025 Jasapbn. All rights reserved.</p>
+   </div>
+  </footer>
+  <script>
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+ </body>
+</html>
